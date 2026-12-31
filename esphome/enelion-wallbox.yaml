@@ -1,0 +1,185 @@
+esphome:
+  name: enelion-wallbox
+  friendly_name: Enelion Wallbox Duo
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+# Remove the `psram:` block if your ESP32-S3 board does not have Octal PSRAM (e.g. N8 without R8).
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  reboot_timeout: 0s  # Never reboot the charger bridge if Home Assistant restarts
+
+ota:
+  - platform: esphome
+
+wifi:
+  networks:
+    - ssid: !secret wifi_ssid_primary
+      password: !secret wifi_password
+      priority: 10
+    - ssid: !secret wifi_ssid_secondary
+      password: !secret wifi_password
+      priority: 5
+  ap:
+    ssid: "Enelion-ESP32-Fallback"
+
+captive_portal:
+
+web_server:
+  port: 80
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+    ssid:
+      name: "Connected SSID"
+
+improv_serial:
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+# Safe, contiguous non-strapping GPIOs on ESP32-S3-N16R8 left header:
+#   GPIO4 = SDA (PBX Pin 5), GPIO5 = SCL (PBX Pin 6), GPIO6 = DIR/IRQ (PBX Pin 7)
+i2c:
+  sda: GPIO4
+  scl: GPIO5
+  frequency: 100kHz
+  timeout: 20ms
+  scan: true
+
+enelion_bridge:
+  address: 0x10
+  dir_pin:
+    number: GPIO6
+    mode:
+      input: true
+      pulldown: true
+  update_interval: 10s
+  poll_now:
+    name: "Poll Chargers Now"
+
+  connector_1:
+    status:
+      name: "Connector 1 Status"
+    error:
+      name: "Connector 1 Error"
+    lock_state:
+      name: "Connector 1 Lock State"
+    serial_number:
+      name: "Connector 1 Serial"
+    firmware_version:
+      name: "Connector 1 Firmware"
+    car_connected:
+      name: "Connector 1 Car Connected"
+    is_charging:
+      name: "Connector 1 Charging"
+    energy:
+      name: "Connector 1 Total Energy"
+    power:
+      name: "Connector 1 Power"
+    power_offered:
+      name: "Connector 1 Power Offered"
+    current_offered:
+      name: "Connector 1 Current Offered"
+    current_l1:
+      name: "Connector 1 Current L1"
+    current_l2:
+      name: "Connector 1 Current L2"
+    current_l3:
+      name: "Connector 1 Current L3"
+    voltage_l1:
+      name: "Connector 1 Voltage L1"
+    voltage_l2:
+      name: "Connector 1 Voltage L2"
+    voltage_l3:
+      name: "Connector 1 Voltage L3"
+    temperature:
+      name: "Connector 1 Temperature"
+    charging_enabled:
+      name: "Connector 1 Charging Enabled"
+    available:
+      name: "Connector 1 Available"
+    current_limit:
+      name: "Connector 1 Current Limit"
+    phases:
+      name: "Connector 1 Phases"
+    lock_mode:
+      name: "Connector 1 Lock Mode"
+    unlock_button:
+      name: "Connector 1 Unlock Cable"
+    soft_reset:
+      name: "Connector 1 Soft Reset"
+
+  # Remove `connector_2:` if you have a single-socket Enelion Wallbox / Stilo / Lumina.
+  connector_2:
+    status:
+      name: "Connector 2 Status"
+    error:
+      name: "Connector 2 Error"
+    lock_state:
+      name: "Connector 2 Lock State"
+    serial_number:
+      name: "Connector 2 Serial"
+    firmware_version:
+      name: "Connector 2 Firmware"
+    car_connected:
+      name: "Connector 2 Car Connected"
+    is_charging:
+      name: "Connector 2 Charging"
+    energy:
+      name: "Connector 2 Total Energy"
+    power:
+      name: "Connector 2 Power"
+    power_offered:
+      name: "Connector 2 Power Offered"
+    current_offered:
+      name: "Connector 2 Current Offered"
+    current_l1:
+      name: "Connector 2 Current L1"
+    current_l2:
+      name: "Connector 2 Current L2"
+    current_l3:
+      name: "Connector 2 Current L3"
+    voltage_l1:
+      name: "Connector 2 Voltage L1"
+    voltage_l2:
+      name: "Connector 2 Voltage L2"
+    voltage_l3:
+      name: "Connector 2 Voltage L3"
+    temperature:
+      name: "Connector 2 Temperature"
+    charging_enabled:
+      name: "Connector 2 Charging Enabled"
+    available:
+      name: "Connector 2 Available"
+    current_limit:
+      name: "Connector 2 Current Limit"
+    phases:
+      name: "Connector 2 Phases"
+    lock_mode:
+      name: "Connector 2 Lock Mode"
+    unlock_button:
+      name: "Connector 2 Unlock Cable"
+    soft_reset:
+      name: "Connector 2 Soft Reset"

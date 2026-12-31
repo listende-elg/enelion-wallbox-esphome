@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <rect width="880" height="420" rx="14" fill="#0f172a"/>
+  <rect x="10" y="10" width="860" height="400" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui, sans-serif">CRITICAL: Mirrored 2×5 Header Pinout (COM V2.5 vs PBX2.5R3)</text>
+  <text x="32" y="62" fill="#fbbf24" font-size="12" font-family="system-ui, sans-serif">Odd/even columns swap when COM V2.5 is flipped upside-down to mate with PBX2.5R3. Always wire by GREEN PBX2.5R3 position!</text>
+
+  <!-- Left panel: Green PBX2.5R3 Female Socket -->
+  <rect x="32" y="84" width="380" height="302" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="52" y="112" fill="#ecfdf5" font-size="15" font-weight="700" font-family="system-ui, sans-serif">Green PBX2.5R3 (Female Socket)</text>
+  <text x="52" y="130" fill="#6ee7b7" font-size="11">Looking straight down · "+3V3 ON" cap at TOP</text>
+
+  <!-- Pin Grid PBX (x=105 left col, x=165 right col) -->
+  <g transform="translate(0, 12)">
+    <!-- Row 1 -->
+    <circle cx="100" cy="150" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="100" y="154" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">1</text>
+    <circle cx="156" cy="150" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="156" y="154" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">2</text>
+    <text x="190" y="154" fill="#94a3b8" font-size="11">Unused (NC)</text>
+
+    <!-- Row 2 -->
+    <circle cx="100" cy="192" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="100" y="196" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">3</text>
+    <circle cx="156" cy="192" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="156" y="196" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">4</text>
+    <text x="190" y="196" fill="#94a3b8" font-size="11">Unused (NC)</text>
+
+    <!-- Row 3 -->
+    <circle cx="100" cy="234" r="15" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+    <text x="100" y="238" fill="#052e16" font-size="12" font-weight="700" text-anchor="middle">5</text>
+    <circle cx="156" cy="234" r="15" fill="#3b82f6" stroke="#dbeafe" stroke-width="2"/>
+    <text x="156" y="238" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">6</text>
+    <text x="190" y="231" fill="#86efac" font-size="11" font-weight="700">Pin 5 = SDA → GPIO 4</text>
+    <text x="190" y="246" fill="#93c5fd" font-size="11" font-weight="700">Pin 6 = SCL → GPIO 5</text>
+
+    <!-- Row 4 -->
+    <circle cx="100" cy="278" r="15" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+    <text x="100" y="282" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">7</text>
+    <circle cx="156" cy="278" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="156" y="282" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">8</text>
+    <text x="190" y="282" fill="#d8b4fe" font-size="11" font-weight="700">Pin 7 = DIR/IRQ → GPIO 6</text>
+
+    <!-- Row 5 -->
+    <circle cx="100" cy="322" r="15" fill="#334155" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="100" y="326" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">9</text>
+    <circle cx="156" cy="322" r="15" fill="#ef4444" stroke="#fee2e2" stroke-width="2"/>
+    <text x="156" y="326" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">10</text>
+    <text x="190" y="319" fill="#e2e8f0" font-size="11" font-weight="700">Pin 9 = GND</text>
+    <text x="190" y="334" fill="#fca5a5" font-size="11" font-weight="700">Pin 10 = +12 V DC (to Buck)</text>
+  </g>
+
+  <!-- Center Mirror Indicator -->
+  <text x="440" y="232" fill="#fbbf24" font-size="22" font-weight="700" text-anchor="middle">⇄</text>
+  <text x="440" y="252" fill="#94a3b8" font-size="10" text-anchor="middle">MATES</text>
+  <text x="440" y="265" fill="#94a3b8" font-size="10" text-anchor="middle">MIRRORED</text>
+
+  <!-- Right panel: Black COM V2.5 Male Header Silkscreen -->
+  <rect x="468" y="84" width="380" height="302" rx="10" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+  <text x="488" y="112" fill="#f4f4f5" font-size="15" font-weight="700" font-family="system-ui, sans-serif">Black COM V2.5 (Removed Board)</text>
+  <text x="488" y="130" fill="#a1a1aa" font-size="11">Silkscreen numbers on underside male header</text>
+
+  <g transform="translate(436, 12)">
+    <!-- Row 1 -->
+    <circle cx="100" cy="150" r="14" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+    <text x="100" y="154" fill="#71717a" font-size="11" font-weight="700" text-anchor="middle">2</text>
+    <circle cx="156" cy="150" r="14" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+    <text x="156" y="154" fill="#71717a" font-size="11" font-weight="700" text-anchor="middle">1</text>
+    <text x="190" y="154" fill="#71717a" font-size="11">COM 2 / 1 (NC)</text>
+
+    <!-- Row 2 -->
+    <circle cx="100" cy="192" r="14" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+    <text x="100" y="196" fill="#71717a" font-size="11" font-weight="700" text-anchor="middle">4</text>
+    <circle cx="156" cy="192" r="14" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+    <text x="156" y="196" fill="#71717a" font-size="11" font-weight="700" text-anchor="middle">3</text>
+    <text x="190" y="196" fill="#71717a" font-size="11">COM 4 / 3 (NC)</text>
+
+    <!-- Row 3 -->
+    <circle cx="100" cy="234" r="15" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+    <text x="100" y="238" fill="#052e16" font-size="12" font-weight="700" text-anchor="middle">6</text>
+    <circle cx="156" cy="234" r="15" fill="#3b82f6" stroke="#dbeafe" stroke-width="2"/>
+    <text x="156" y="238" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">5</text>
+    <text x="190" y="231" fill="#86efac" font-size="11">COM 6 ↔ PBX 5 (SDA)</text>
+    <text x="190" y="246" fill="#93c5fd" font-size="11">COM 5 ↔ PBX 6 (SCL)</text>
+
+    <!-- Row 4 -->
+    <circle cx="100" cy="278" r="15" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+    <text x="100" y="282" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">8</text>
+    <circle cx="156" cy="278" r="14" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+    <text x="156" y="282" fill="#71717a" font-size="11" font-weight="700" text-anchor="middle">7</text>
+    <text x="190" y="275" fill="#d8b4fe" font-size="11">COM 8 ↔ PBX 7 (DIR)</text>
+    <text x="190" y="290" fill="#a1a1aa" font-size="10">Lima Pin 47 (GPIO14)</text>
+
+    <!-- Row 5 -->
+    <circle cx="100" cy="322" r="15" fill="#334155" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="100" y="326" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">10</text>
+    <circle cx="156" cy="322" r="15" fill="#ef4444" stroke="#fee2e2" stroke-width="2"/>
+    <text x="156" y="326" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">9</text>
+    <text x="190" y="319" fill="#e2e8f0" font-size="11">COM 10 ↔ PBX 9 (GND)</text>
+    <text x="190" y="334" fill="#fca5a5" font-size="11">COM 9 ↔ PBX 10 (+12V)</text>
+  </g>
+</svg>

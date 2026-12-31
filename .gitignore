@@ -1,0 +1,15 @@
+# ESPHome build artifacts & secrets
+esphome/.esphome/
+esphome/secrets.yaml
+*.bin
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

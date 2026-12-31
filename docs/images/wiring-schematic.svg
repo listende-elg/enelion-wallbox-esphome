@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="500" rx="14" fill="#0f172a"/>
+  <rect x="10" y="10" width="960" height="480" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="42" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Enelion Wallbox Duo — ESP32-S3 Replacement Wiring Schematic</text>
+  <text x="32" y="62" fill="#94a3b8" font-size="12" font-family="system-ui, -apple-system, sans-serif">No-solder 5-wire connection to Green PBX2.5R3 (Master PilotBox) · 3.3 V I²C @ 100 kHz + 12 V → 5 V Buck</text>
+
+  <!-- Left: Master PilotBox PBX2.5R3 -->
+  <rect x="32" y="92" width="230" height="270" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="48" y="118" fill="#ecfdf5" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Master PilotBox (PBX2.5R3)</text>
+  <text x="48" y="135" fill="#6ee7b7" font-size="11">I²C Slave 0x10 · addr = 1</text>
+  <text x="48" y="151" fill="#a7f3d0" font-size="10">2.0 kΩ pull-ups to 3.3V onboard</text>
+
+  <!-- 2x5 Header Box inside PBX -->
+  <rect x="50" y="166" width="194" height="178" rx="6" fill="#022c22" stroke="#34d399" stroke-width="1"/>
+  <text x="62" y="184" fill="#6ee7b7" font-size="10" font-weight="700">2×5 FEMALE SOCKET (TOP VIEW)</text>
+
+  <!-- Pins inside header -->
+  <!-- Row 1-2 unused -->
+  <circle cx="80" cy="204" r="7" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="80" y="208" fill="#64748b" font-size="9" text-anchor="middle">1</text>
+  <circle cx="110" cy="204" r="7" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="110" y="208" fill="#64748b" font-size="9" text-anchor="middle">2</text>
+  <text x="130" y="208" fill="#64748b" font-size="10">NC / unused</text>
+
+  <circle cx="80" cy="228" r="7" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="80" y="232" fill="#64748b" font-size="9" text-anchor="middle">3</text>
+  <circle cx="110" cy="228" r="7" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="110" y="232" fill="#64748b" font-size="9" text-anchor="middle">4</text>
+  <text x="130" y="232" fill="#64748b" font-size="10">NC / unused</text>
+
+  <!-- Row 3: Pin 5 SDA, Pin 6 SCL -->
+  <circle cx="80" cy="256" r="8" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="80" y="260" fill="#052e16" font-size="9" font-weight="700" text-anchor="middle">5</text>
+  <circle cx="110" cy="256" r="8" fill="#3b82f6" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="110" y="260" fill="#eff6ff" font-size="9" font-weight="700" text-anchor="middle">6</text>
+  <text x="128" y="260" fill="#e2e8f0" font-size="10" font-weight="700">5:SDA  6:SCL</text>
+
+  <!-- Row 4: Pin 7 DIR, Pin 8 NC -->
+  <circle cx="80" cy="286" r="8" fill="#a855f7" stroke="#e9d5ff" stroke-width="1.5"/>
+  <text x="80" y="290" fill="#faf5ff" font-size="9" font-weight="700" text-anchor="middle">7</text>
+  <circle cx="110" cy="286" r="7" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="110" y="290" fill="#64748b" font-size="9" text-anchor="middle">8</text>
+  <text x="128" y="290" fill="#e9d5ff" font-size="10" font-weight="700">7:DIR/IRQ</text>
+
+  <!-- Row 5: Pin 9 GND, Pin 10 +12V -->
+  <circle cx="80" cy="316" r="8" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="320" fill="#f8fafc" font-size="9" font-weight="700" text-anchor="middle">9</text>
+  <circle cx="110" cy="316" r="8" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="110" y="320" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">10</text>
+  <text x="128" y="320" fill="#fecaca" font-size="10" font-weight="700">9:GND  10:+12V</text>
+
+  <!-- Bottom-left: Slave PilotBox (CAN) -->
+  <rect x="32" y="396" width="230" height="76" rx="10" fill="#064e3b" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="48" y="422" fill="#d1fae5" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Slave PilotBox (Socket 2)</text>
+  <text x="48" y="440" fill="#6ee7b7" font-size="11">addr = 2 · MID Meter #2</text>
+  <text x="48" y="456" fill="#a7f3d0" font-size="10">Bridged automatically via internal CAN</text>
+  <line x1="147" y1="362" x2="147" y2="394" stroke="#34d399" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="156" y="383" fill="#6ee7b7" font-size="10">Internal CAN Bus</text>
+
+  <!-- Middle-bottom: 12V -> 5V Buck Converter -->
+  <rect x="355" y="325" width="185" height="92" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+  <text x="370" y="350" fill="#fef3c7" font-size="13" font-weight="700" font-family="system-ui, sans-serif">12 V → 5 V Buck</text>
+  <text x="370" y="368" fill="#fcd34d" font-size="10">e.g. MP1584 / AX3015</text>
+  <text x="370" y="384" fill="#fde68a" font-size="10">IN: 12 V DC + GND</text>
+  <text x="370" y="400" fill="#fde68a" font-size="10">OUT: Regulated 5.0 V USB</text>
+
+  <!-- Warning callout -->
+  <rect x="355" y="430" width="235" height="42" rx="6" fill="#450a0a" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="367" y="448" fill="#fca5a5" font-size="10" font-weight="700">NEVER wire PBX Pin 10 (+12 V)</text>
+  <text x="367" y="463" fill="#fecaca" font-size="10">directly to ESP32-S3 5V or 3V3!</text>
+
+  <!-- Right-center: ESP32-S3-N16R8 -->
+  <rect x="615" y="92" width="330" height="270" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="635" y="120" fill="#f0f9ff" font-size="15" font-weight="700" font-family="system-ui, sans-serif">ESP32-S3-N16R8 (ESPHome)</text>
+  <text x="635" y="138" fill="#7dd3fc" font-size="11">I²C Master · External 2.4 GHz SMA Antenna</text>
+
+  <!-- ESP32 Pins -->
+  <rect x="632" y="156" width="136" height="26" rx="5" fill="#14532d" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="642" y="173" fill="#dcfce7" font-size="11" font-weight="700">GPIO 4  (SDA)</text>
+
+  <rect x="632" y="192" width="136" height="26" rx="5" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="642" y="209" fill="#dbeafe" font-size="11" font-weight="700">GPIO 5  (SCL)</text>
+
+  <rect x="632" y="228" width="136" height="26" rx="5" fill="#4c1d95" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="642" y="245" fill="#f3e8ff" font-size="11" font-weight="700">GPIO 6  (DIR)</text>
+
+  <rect x="632" y="264" width="136" height="26" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="642" y="281" fill="#f1f5f9" font-size="11" font-weight="700">GND</text>
+
+  <rect x="632" y="314" width="136" height="28" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="642" y="332" fill="#fef3c7" font-size="11" font-weight="700">USB-C / 5V IN</text>
+
+  <!-- ESPHome Feature Box inside ESP32 -->
+  <rect x="784" y="156" width="144" height="186" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="795" y="176" fill="#38bdf8" font-size="11" font-weight="700">enelion_bridge</text>
+  <text x="795" y="196" fill="#cbd5e1" font-size="10">• Poll 10 s (0x10)</text>
+  <text x="795" y="213" fill="#cbd5e1" font-size="10">• Conn 1 + Conn 2</text>
+  <text x="795" y="230" fill="#cbd5e1" font-size="10">• MID Meters (Wh)</text>
+  <text x="795" y="247" fill="#cbd5e1" font-size="10">• 0–32 A Limit</text>
+  <text x="795" y="264" fill="#cbd5e1" font-size="10">• Start / Pause</text>
+  <text x="795" y="281" fill="#cbd5e1" font-size="10">• Fail-safe "PB"</text>
+  <text x="795" y="298" fill="#cbd5e1" font-size="10">• Wi-Fi OTA</text>
+  <text x="795" y="315" fill="#cbd5e1" font-size="10">• Native HA API</text>
+
+  <!-- Home Assistant Box -->
+  <rect x="615" y="396" width="330" height="76" rx="10" fill="#0c4a6e" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="635" y="422" fill="#e0f2fe" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Home Assistant (Native ESPHome API)</text>
+  <text x="635" y="441" fill="#7dd3fc" font-size="11">Port 6053 · Zero Cloud · Energy Dashboard</text>
+  <text x="635" y="458" fill="#bae6fd" font-size="10">Instant push sensors + smart charging control</text>
+  <line x1="780" y1="362" x2="780" y2="394" stroke="#38bdf8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="790" y="383" fill="#7dd3fc" font-size="10">Wi-Fi (TCP 6053)</text>
+
+  <!-- WIRES: PBX -> ESP32 -->
+  <!-- Pin 5 SDA (Green) -->
+  <path d="M 262 195 L 330 195 L 330 169 L 632 169" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="395" y="162" fill="#4ade80" font-size="11" font-weight="700">PBX Pin 5 → GPIO 4 (I²C SDA, 3.3 V)</text>
+
+  <!-- Pin 6 SCL (Blue) -->
+  <path d="M 262 225 L 345 225 L 345 205 L 632 205" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="395" y="198" fill="#60a5fa" font-size="11" font-weight="700">PBX Pin 6 → GPIO 5 (I²C SCL, 3.3 V)</text>
+
+  <!-- Pin 7 DIR (Purple) -->
+  <path d="M 262 256 L 360 256 L 360 241 L 632 241" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="395" y="234" fill="#c084fc" font-size="11" font-weight="700">PBX Pin 7 → GPIO 6 (DIR / IRQ, Active HIGH)</text>
+
+  <!-- Pin 9 GND (Light Gray/Slate) -->
+  <path d="M 262 292 L 315 292 L 315 277 L 632 277" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M 315 292 L 315 390 L 355 390" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+  <circle cx="315" cy="292" r="4" fill="#94a3b8"/>
+  <text x="395" y="270" fill="#cbd5e1" font-size="11" font-weight="700">PBX Pin 9 → Common GND (ESP32 + Buck)</text>
+
+  <!-- Pin 10 +12V (Red) -> Buck IN -->
+  <path d="M 262 328 L 295 328 L 295 358 L 355 358" fill="none" stroke="#ef4444" stroke-width="2.8" marker-end="url(#arrow-red)"/>
+  <text x="275" y="348" fill="#f87171" font-size="10" font-weight="700">+12V</text>
+
+  <!-- Buck OUT +5V (Amber) -> ESP32 USB-C -->
+  <path d="M 540 370 L 580 370 L 580 328 L 632 328" fill="none" stroke="#f59e0b" stroke-width="2.8" marker-end="url(#arrow-amber)"/>
+  <text x="546" y="320" fill="#fbbf24" font-size="10" font-weight="700">+5V USB</text>
+</svg>
